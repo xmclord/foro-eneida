@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Foro 1 · Comunicación en EVA · Eneida B. Robinson V.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/cinematic.css" />
+</head>
+<body>
+
+<!-- ═══════════════════ STAGE ═══════════════════ -->
+<div class="stage" id="stage">
+
+  <!-- WebGL canvas for shaders (ink splash, god rays, distortion) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Particle layer (ascending dust, sparkles) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Slides container — each slide is a full-bleed image -->
+  <div class="slides" id="slides">
+    <section class="slide active" data-slide="1" data-bg="assets/slides-gpt/SLIDE 1.png" data-mood="opening"></section>
+    <section class="slide" data-slide="2" data-bg="assets/slides-gpt/SLIDE 2.png" data-mood="reveal"></section>
+    <section class="slide" data-slide="3" data-bg="assets/slides-gpt/SLIDE 3.png" data-mood="immersive"></section>
+    <section class="slide" data-slide="4" data-bg="assets/slides-gpt/SLIDE 4.png" data-mood="strategies"></section>
+    <section class="slide" data-slide="5" data-bg="assets/slides-gpt/SLIDE 5.png" data-mood="banner"></section>
+    <section class="slide" data-slide="6" data-bg="assets/slides-gpt/SLIDE 6.png" data-mood="immersive"></section>
+    <section class="slide" data-slide="7" data-bg="assets/slides-gpt/SLIDE 7.png" data-mood="strategies"></section>
+    <section class="slide" data-slide="8" data-bg="assets/slides-gpt/SLIDE 8.png" data-mood="closing"></section>
+  </div>
+
+  <!-- Vignette + chromatic aberration overlay -->
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="aberration" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Slash cut transition layer -->
+  <div class="slash-layer" aria-hidden="true">
+    <div class="slash slash-1"></div>
+    <div class="slash slash-2"></div>
+  </div>
+
+  <!-- Ink splash transition layer (SVG mask) -->
+  <div class="ink-layer" aria-hidden="true"></div>
+
+  <!-- Bass pulse ring overlay -->
+  <div class="bass-ring" aria-hidden="true"></div>
+
+</div>
+
+<!-- ═══════════════════ HUD ═══════════════════ -->
+<div class="hud">
+
+  <!-- Top-left: mode toggle -->
+  <div class="hud-mode" id="hudMode" title="Cambiar modo de animación">
+    <span class="hud-mode-label">CINEMATIC</span>
+  </div>
+
+  <!-- Top-right: music control -->
+  <button class="hud-music" id="hudMusic" title="Música ON/OFF" aria-label="Música">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <span class="hud-music-slash"></span>
+  </button>
+
+  <!-- Bottom: progress + counter -->
+  <div class="hud-bottom">
+    <div class="hud-progress">
+      <div class="hud-progress-fill" id="hudProgress"></div>
+    </div>
+    <div class="hud-counter">
+      <span id="hudCurrent">01</span><span class="hud-sep">·</span><span class="hud-total">08</span>
+    </div>
+  </div>
+
+  <!-- Bottom-right: nav arrows -->
+  <div class="hud-nav">
+    <button class="hud-arrow hud-arrow-prev" id="hudPrev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="hud-arrow hud-arrow-next" id="hudNext" aria-label="Siguiente">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Slide numeral overlay (always visible regardless of image crop) -->
+  <div class="hud-slide-num" id="hudSlideNum" aria-hidden="true">01</div>
+
+</div>
+
+<!-- ═══════════════════ INICIAR OVERLAY ═══════════════════ -->
+<div class="splash" id="splash">
+  <div class="splash-inner">
+    <div class="splash-overline">FORO 1 · COMUNICACIÓN EN EVA · UMECIT</div>
+    <h1 class="splash-title">Desafíos y expectativas</h1>
+    <p class="splash-sub">Una mirada desde Bocas del Toro</p>
+    <button class="splash-button" id="splashStart">
+      <span>INICIAR</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <p class="splash-hint">Use las flechas ← → o el espacio para navegar · presione F para pantalla completa</p>
+  </div>
+</div>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+<!-- Three.js for GLSL fragment shaders: fire (slide 8) + water ripple (slides 3 & 6) -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script type="module" src="js/audio-reactive.js?v=20260427h"></script>
+<script type="module" src="js/effects.js?v=20260427h"></script>
+<script type="module" src="js/shader-fire.js?v=20260427h"></script>
+<script type="module" src="js/shader-water.js?v=20260427h"></script>
+<script type="module" src="js/shader-sea-shimmer.js?v=20260427h"></script>
+<script type="module" src="js/shader-spotlights-v3.js?v=20260427h"></script>
+<script type="module" src="js/shader-thread-lines.js?v=20260427h"></script>
+<script type="module" src="js/shader-arc-glow.js?v=20260427h"></script>
+<script type="module" src="js/orchestrator.js?v=20260427h"></script>
+
+</body>
+</html>

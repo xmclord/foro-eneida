@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Foro 1 · Comunicación en EVA · Eneida B. Robinson V.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+
+<style>
+  :root {
+    --navy:        #13216D;
+    --navy-deep:   #0B1449;
+    --verde:       #288833;
+    --teal:        #0A7586;
+    --white:       #FFFFFF;
+    --carbon:      #0E1324;
+    --gold:        #C9A23B;
+    --ink-soft:    rgba(255,255,255,0.82);
+    --ink-mute:    rgba(255,255,255,0.58);
+    --hairline:    rgba(201,162,59,0.55);
+    --hairline-w:  rgba(255,255,255,0.20);
+  }
+
+  /* ---------- Base ---------- */
+  html, body { background: var(--carbon); }
+  .reveal { font-family: 'Inter', system-ui, sans-serif; color: var(--white); font-weight: 400; letter-spacing: 0.01em; }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section { height: 100%; padding: 0 !important; }
+
+  .reveal h1, .reveal h2, .reveal h3, .reveal blockquote, .lora { font-family: 'Lora', Georgia, serif; }
+  .reveal h1 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.02; }
+  .reveal h2 { font-weight: 500; letter-spacing: -0.01em; line-height: 1.08; }
+
+  ::selection { background: var(--gold); color: var(--carbon); }
+
+  /* ---------- Slide canvas ---------- */
+  .stage {
+    position: relative;
+    width: 100%; height: 100vh;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    background: var(--carbon);
+  }
+  .bg, .grain, .gradient {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+  .bg {
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    transition: transform 14s ease-out;
+  }
+  .reveal .present .bg { transform: scale(1.0); }
+
+  .grain {
+    z-index: 3;
+    background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+    opacity: 0.25;
+  }
+  .gradient { z-index: 2; }
+
+  .frame {
+    position: relative; z-index: 4;
+    flex: 1;
+    display: flex; flex-direction: column;
+  }
+
+  /* Editorial bars */
+  /* Topbar removed globally — was acting as debug header */
+  .topbar { display: none !important; }
+
+  .bottombar {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px clamp(80px, 8vw, 120px);
+    font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--ink-mute);
+    pointer-events: none;
+    text-align: center;
+  }
+  .bottombar .dot { color: var(--gold); margin: 0 14px; opacity: 0.8; }
+
+  .gold-rule { height: 1px; background: var(--gold); width: 56px; margin: 18px 0; opacity: 0.95; }
+  .gold-rule.lg { width: 96px; }
+
+  .overline {
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px; letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .overline::before {
+    content: ""; width: 28px; height: 1px; background: var(--gold);
+    display: inline-block;
+  }
+
+  /* ---------- Logos ---------- */
+  .logo-pair {
+    display: inline-flex; gap: 22px; align-items: center;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--hairline-w);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+  }
+  .logo-pair .item { display: flex; align-items: center; gap: 12px; }
+  .logo-pair .item .label {
+    font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-mute);
+    line-height: 1.4;
+  }
+  .logo-pair .item .label strong {
+    display: block; color: var(--white); font-weight: 500;
+    font-family: 'Lora', serif; font-size: 12.5px; letter-spacing: 0;
+    text-transform: none; margin-top: 2px;
+  }
+  .logo-pair .divider {
+    width: 1px; height: 42px;
+    background: var(--hairline);
+    opacity: 0.7;
+  }
+  .logo-pair .logo-img {
+    height: 60px; width: auto; object-fit: contain;
+    background: rgba(255,255,255,0.96);
+    border-radius: 6px; padding: 6px 8px;
+  }
+  .logo-pair.sm .logo-img { height: 50px; }
+
+  /* ============================================================
+     SLIDE 1 — PORTADA
+     Foto a color completo. Texto en card lower-left third.
+     ============================================================ */
+  #s1 .stage { background: var(--navy-deep); }
+  #s1 .bg {
+    width: 60%;
+    background-image: url('assets/eneida-hero.jpg');
+    background-size: cover;
+    background-position: center center;
+  }
+  #s1 .frame { padding: 0; }
+
+  #s1 .hero-card {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 40%;
+    padding: clamp(40px, 5vw, 80px) clamp(36px, 4.5vw, 72px);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    border-left: 1px solid var(--hairline);
+    z-index: 6;
+    display: flex; flex-direction: column; justify-content: center;
+    animation: rise 1s .15s both ease-out;
+  }
+  #s1 .hero-card .overline { animation: rise .9s .25s both ease-out; }
+  #s1 .hero-card h1 {
+    font-size: clamp(40px, 4.6vw, 72px);
+    margin: 18px 0 10px;
+    color: var(--white);
+    animation: rise 1s .4s both ease-out;
+  }
+  #s1 .hero-card h1 em { font-style: italic; }
+  #s1 .hero-card .subtitle {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(16px, 1.4vw, 21px);
+    color: var(--ink-soft);
+    margin-top: 4px;
+    animation: rise 1s .55s both ease-out;
+  }
+  #s1 .hero-card .role-tag {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 7px 13px;
+    background: rgba(201,162,59,0.12);
+    border: 1px solid rgba(201,162,59,0.5);
+    border-radius: 4px;
+    font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold);
+    animation: rise 1s .65s both ease-out;
+  }
+  #s1 .hero-card .byline {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline-w);
+    font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    animation: rise 1s .8s both ease-out;
+  }
+  #s1 .hero-card .byline strong { color: var(--white); font-weight: 500; font-family: 'Lora', serif; font-style: italic; font-size: 14px; letter-spacing: 0.02em; text-transform: none; }
+
+  /* ============================================================
+     SLIDE 2 — QUIÉN SOY
+     Split: foto izquierda (color completo) | texto derecha en navy.
+     ============================================================ */
+  #s2 .frame { display: grid; grid-template-columns: 44% 56%; height: 100vh; }
+  #s2 .photo-col {
+    position: relative;
+    overflow: hidden;
+    background: var(--carbon);
+  }
+  #s2 .photo-col .photo {
+    position: absolute; inset: 0;
+    background-image: url('assets/PHOTO-2026-04-22-15-05-41.jpg');
+    background-size: cover;
+    background-position: center 28%;
+  }
+  #s2 .photo-col::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 70%, rgba(11,20,73,0.5) 100%);
+    pointer-events: none;
+  }
+
+  #s2 .text-col {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    padding: clamp(48px, 6vh, 80px) clamp(36px, 5vw, 72px);
+    display: flex; flex-direction: column; justify-content: center;
+    overflow-y: auto;
+  }
+  #s2 .text-col .overline { margin-bottom: 14px; }
+  #s2 .text-col h2 {
+    font-size: clamp(30px, 3.4vw, 46px);
+    margin: 6px 0 10px;
+  }
+  #s2 .text-col h2 em { font-style: italic; color: var(--white); }
+  #s2 .text-col .prose {
+    font-size: clamp(14.5px, 1.18vw, 17px);
+    line-height: 1.62;
+    color: var(--ink-soft);
+    font-weight: 300;
+    margin: 16px 0 14px;
+    max-width: 56ch;
+  }
+  #s2 .text-col .prose p { margin: 0 0 14px; }
+  #s2 .text-col .prose strong { color: var(--white); font-weight: 500; }
+  #s2 .text-col .prose em { color: var(--gold); font-style: italic; font-weight: 400; }
+
+  #s2 .text-col .logos-row { margin-top: 20px; }
+
+  /* ============================================================
+     SLIDE 3 — SECCIÓN I INTRO
+     Foto a color con degradado diagonal SUAVE (max 50%).
+     ============================================================ */
+  #s3 .bg {
+    background-image: url('assets/la-tortuga-carey-es-una-especie-en-peligro-de-extincion_b0a2b39f_1200x630.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  /* Lateral card on left 40% */
+  #s3 .frame { padding: 0; }
+  #s3 .lateral {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 40%;
+    padding: clamp(72px, 10vh, 120px) clamp(36px, 4.5vw, 72px);
+    background: rgba(11, 20, 73, 0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-right: 1px solid var(--hairline);
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 4;
+  }
+  #s3 .roman {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(140px, 22vw, 320px);
+    color: rgba(255,255,255,0.42);
+    line-height: 0.85;
+    position: absolute; top: 4%; right: 5%;
+    letter-spacing: -0.02em; user-select: none;
+    z-index: 5;
+    text-shadow: 0 6px 30px rgba(0,0,0,0.8), 0 0 90px rgba(11,20,73,0.7);
+    font-weight: 500;
+  }
+  #s3 .section-num {
+    font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  #s3 h2 {
+    font-size: clamp(40px, 4.6vw, 64px);
+    margin: 18px 0 16px;
+    color: var(--white);
+  }
+  #s3 h2 em { font-style: italic; }
+  #s3 .subhead {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(17px, 1.5vw, 22px);
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     SLIDE 4 — DESAFÍOS
+     Solid editorial layout. 2x2 grid + photo strip lateral.
+     ============================================================ */
+  #s4 .stage { background: linear-gradient(180deg, var(--navy-deep) 0%, var(--carbon) 100%); }
+  #s4 .frame { display: grid; grid-template-columns: 25% 75%; height: 100vh; }
+  #s4 .photo-rail {
+    position: relative;
+    background-image: url('assets/PHOTO-2026-04-26-00-26-29.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+  #s4 .photo-rail::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent 70%, rgba(11,20,73,0.55) 100%);
+  }
+  #s4 .photo-rail .label {
+    position: absolute; left: 24px; bottom: 24px; right: 24px;
+    z-index: 2;
+    padding: 12px 16px;
+    background: rgba(11,20,73,0.8);
+    backdrop-filter: blur(8px);
+    border-left: 2px solid var(--gold);
+    font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  #s4 .photo-rail .label strong {
+    display: block; color: var(--white); font-family: 'Lora', serif;
+    font-style: italic; font-size: 13.5px; letter-spacing: 0.02em;
+    text-transform: none; margin-top: 4px; font-weight: 500;
+  }
+
+  #s4 .content {
+    padding: clamp(56px, 7vh, 88px) clamp(36px, 4vw, 64px) clamp(48px, 6vh, 72px);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  #s4 .content .heading-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; margin-bottom: 22px;
+  }
+  #s4 .content h2 { font-size: clamp(26px, 2.8vw, 38px); margin: 6px 0 0; }
+  #s4 .content h2 em { font-style: italic; color: var(--white); }
+  #s4 .content .meta {
+    font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--ink-mute); white-space: nowrap;
+  }
+
+  .grid-2x2 {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: clamp(14px, 1.4vw, 20px);
+    flex: 1; min-height: 0;
+    margin-top: 18px;
+  }
+  .card {
+    position: relative;
+    padding: clamp(20px, 2.2vw, 30px);
+    background: linear-gradient(155deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid var(--hairline-w);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex; flex-direction: column; gap: 8px;
+    backdrop-filter: blur(4px);
+    transition: transform .5s ease, border-color .5s ease, background .5s ease;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 0; height: 2px; width: 64px;
+  }
+  .card:nth-child(1)::before { background: var(--gold); }
+  .card:nth-child(2)::before { background: var(--teal); }
+  .card:nth-child(3)::before { background: var(--verde); }
+  .card:nth-child(4)::before { background: var(--white); }
+
+  /* Cards with image background — directional veil (left dark → right lighter) */
+  #s4 .card.has-bg {
+    background-size: cover, cover;
+    background-position: center, right center;
+    border-color: rgba(201,162,59,0.45);
+  }
+  #s4 .card.has-bg .num,
+  #s4 .card.has-bg h3,
+  #s4 .card.has-bg p {
+    text-shadow: 0 1px 3px rgba(11,20,73,0.95), 0 0 14px rgba(11,20,73,0.6);
+  }
+  #s4 .card.bg-1 {
+    background-image:
+      linear-gradient(90deg, rgba(11,20,73,0.90) 0%, rgba(11,20,73,0.78) 40%, rgba(11,20,73,0.55) 75%, rgba(11,20,73,0.42) 100%),
+      url('assets/dplnews_banda_ancha_rural_jb260519.png');
+  }
+  #s4 .card.bg-2 {
+    background-image:
+      linear-gradient(90deg, rgba(11,20,73,0.78) 0%, rgba(11,20,73,0.62) 40%, rgba(11,20,73,0.40) 75%, rgba(11,20,73,0.28) 100%),
+      url('assets/pedagogia-cuidado.jpg');
+  }
+  #s4 .card.bg-3 {
+    background-image:
+      linear-gradient(90deg, rgba(11,20,73,0.90) 0%, rgba(11,20,73,0.78) 40%, rgba(11,20,73,0.55) 75%, rgba(11,20,73,0.42) 100%),
+      url('assets/tpack-digital.jpg');
+  }
+  #s4 .card.bg-4 {
+    background-image:
+      linear-gradient(90deg, rgba(11,20,73,0.90) 0%, rgba(11,20,73,0.78) 40%, rgba(11,20,73,0.55) 75%, rgba(11,20,73,0.42) 100%),
+      url('assets/participacion-dialogo.jpg');
+  }
+  .card .num {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: 12px; color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+  .card h3 {
+    font-family: 'Lora', serif; font-weight: 600;
+    font-size: clamp(15px, 1.35vw, 19px);
+    color: var(--white);
+    margin: 4px 0 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    word-wrap: break-word;
+    hyphens: auto;
+  }
+  .card p {
+    font-size: clamp(12.5px, 1vw, 14.5px);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .card p .ref { color: var(--gold); font-style: italic; }
+
+  .reveal .present #s4 .card { animation: cardIn .7s both ease-out; }
+  .reveal .present #s4 .card:nth-child(1) { animation-delay: .15s; }
+  .reveal .present #s4 .card:nth-child(2) { animation-delay: .30s; }
+  .reveal .present #s4 .card:nth-child(3) { animation-delay: .45s; }
+  .reveal .present #s4 .card:nth-child(4) { animation-delay: .60s; }
+
+  /* ============================================================
+     SLIDE 5 — ESTRATEGIAS (rediseño 2x2 con íconos SVG)
+     ============================================================ */
+  #s5 .stage {
+    background:
+      radial-gradient(60% 60% at 90% 100%, rgba(40,136,51,0.18) 0%, transparent 60%),
+      linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 60%, var(--carbon) 100%);
+  }
+  #s5 .frame {
+    padding: clamp(48px, 6vh, 72px) clamp(48px, 6vw, 96px);
+    display: flex; flex-direction: column; justify-content: center;
+    height: 100vh;
+  }
+  #s5 .head { max-width: 80ch; margin-bottom: clamp(24px, 4vh, 40px); }
+  #s5 h2 { font-size: clamp(32px, 4vw, 52px); margin: 10px 0 0; }
+  #s5 h2 em { font-style: italic; }
+  #s5 .lede {
+    font-family: 'Lora', serif; font-style: italic;
+    color: var(--ink-soft);
+    font-size: clamp(15px, 1.3vw, 19px);
+    max-width: 62ch;
+    margin: 14px 0 0;
+  }
+
+  .moves-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: clamp(18px, 2vw, 28px);
+    flex: 1;
+    min-height: 0;
+  }
+  .move {
+    position: relative;
+    padding: clamp(22px, 2.4vw, 32px) clamp(24px, 2.6vw, 36px);
+    background: linear-gradient(155deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+    border: 1px solid var(--hairline-w);
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 22px;
+    align-items: center;
+    backdrop-filter: blur(4px);
+  }
+  .move::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px;
+  }
+  .move:nth-child(1)::before { background: var(--gold); }
+  .move:nth-child(2)::before { background: var(--teal); }
+  .move:nth-child(3)::before { background: var(--verde); }
+  .move:nth-child(4)::before { background: var(--white); opacity: 0.6; }
+
+  .move .icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,162,59,0.55);
+    background: rgba(11,20,73,0.6);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .move .icon svg {
+    width: 28px; height: 28px;
+    stroke: var(--gold); fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .move .body { min-width: 0; }
+  .move .num {
+    font-family: 'Lora', serif; font-style: italic;
+    color: var(--gold); font-size: 12px; letter-spacing: 0.22em;
+    margin-bottom: 4px;
+  }
+  .move h4 {
+    font-family: 'Lora', serif; font-weight: 600;
+    color: var(--white);
+    font-size: clamp(16px, 1.4vw, 21px);
+    margin: 0 0 6px;
+    line-height: 1.2;
+  }
+  .move p {
+    font-size: clamp(12.5px, 1vw, 14.5px);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .move p .ref { color: var(--gold); font-style: italic; }
+
+  .reveal .present #s5 .move { animation: cardIn .7s both ease-out; }
+  .reveal .present #s5 .move:nth-child(1) { animation-delay: .15s; }
+  .reveal .present #s5 .move:nth-child(2) { animation-delay: .30s; }
+  .reveal .present #s5 .move:nth-child(3) { animation-delay: .45s; }
+  .reveal .present #s5 .move:nth-child(4) { animation-delay: .60s; }
+
+  /* ============================================================
+     SLIDE 6 — SECCIÓN II INTRO
+     Foto a color con degradado diagonal SUAVE.
+     ============================================================ */
+  #s6 .bg {
+    background-image: url('assets/spiagge-panama-playa-estrellas.jpg.image_.1296.974.high_.webp');
+    background-size: cover;
+    background-position: center;
+  }
+  #s6 .frame { padding: 0; }
+  #s6 .lateral {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 40%;
+    padding: clamp(72px, 10vh, 120px) clamp(36px, 4.5vw, 72px);
+    background: rgba(11, 20, 73, 0.78);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-right: 1px solid var(--hairline);
+    display: flex; flex-direction: column; justify-content: center;
+    z-index: 4;
+  }
+  #s6 .roman {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(140px, 22vw, 320px);
+    color: rgba(11,20,73,0.55);
+    line-height: 0.85;
+    position: absolute; top: 4%; right: 5%;
+    letter-spacing: -0.02em; user-select: none; z-index: 5;
+    text-shadow: 0 0 60px rgba(255,255,255,0.6);
+    font-weight: 500;
+  }
+  #s6 .section-num {
+    font-size: 11.5px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  #s6 h2 {
+    font-size: clamp(40px, 4.6vw, 64px);
+    margin: 18px 0 16px;
+    color: var(--white);
+  }
+  #s6 h2 em { font-style: italic; }
+  #s6 .subhead {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(17px, 1.5vw, 22px);
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     SLIDE 7 — TRES EXPECTATIVAS (rediseño white bg + cards navy)
+     ============================================================ */
+  #s7 .stage {
+    background:
+      repeating-linear-gradient(135deg, transparent 0 22px, rgba(19,33,109,0.04) 22px 23px),
+      linear-gradient(180deg, #FFFFFF 0%, #F4F5F8 100%);
+  }
+  #s7 .frame {
+    padding: clamp(48px, 6vh, 72px) clamp(48px, 6vw, 96px);
+    display: flex; flex-direction: column; justify-content: center;
+    height: 100vh;
+  }
+  #s7 .head { margin-bottom: clamp(32px, 5vh, 56px); max-width: 80ch; }
+  #s7 .overline { color: var(--teal); }
+  #s7 .overline::before { background: var(--teal); }
+  #s7 h2 {
+    font-size: clamp(32px, 4vw, 50px);
+    margin: 10px 0 0;
+    color: var(--navy);
+  }
+  #s7 h2 em { font-style: italic; color: var(--teal); }
+  #s7 .head .gold-rule { background: var(--gold); }
+  #s7 .lede {
+    font-family: 'Lora', serif; font-style: italic;
+    color: rgba(14,19,36,0.7);
+    font-size: clamp(15px, 1.3vw, 19px);
+    max-width: 62ch;
+    margin: 14px 0 0;
+  }
+
+  .col-3 {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(20px, 2.4vw, 36px);
+  }
+  .col {
+    position: relative;
+    background: linear-gradient(170deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--white);
+    padding: clamp(28px, 3vw, 44px) clamp(24px, 2.6vw, 36px);
+    border-radius: 12px;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 18px 48px rgba(11,20,73,0.18);
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column;
+  }
+  .col .icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,162,59,0.6);
+    background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .col .icon svg {
+    width: 28px; height: 28px;
+    stroke: var(--gold); fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .col .big-num {
+    font-family: 'Lora', serif; font-weight: 500; font-style: italic;
+    font-size: clamp(36px, 4.4vw, 60px);
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .col .big-num .gold-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-left: 6px;
+    transform: translateY(-20px);
+  }
+  .col .kicker {
+    font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .col h3 {
+    font-family: 'Lora', serif; font-weight: 600;
+    font-size: clamp(18px, 1.6vw, 24px);
+    color: var(--white);
+    margin: 4px 0 10px;
+    line-height: 1.2;
+  }
+  .col p {
+    font-size: clamp(13px, 1.05vw, 15px);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* Bottombar contrast on white bg */
+  #s7 .bottombar { color: rgba(14,19,36,0.55); }
+  #s7 .bottombar .dot { color: var(--gold); }
+
+  .reveal .present #s7 .col { animation: rise .8s both ease-out; }
+  .reveal .present #s7 .col:nth-child(1) { animation-delay: .15s; }
+  .reveal .present #s7 .col:nth-child(2) { animation-delay: .35s; }
+  .reveal .present #s7 .col:nth-child(3) { animation-delay: .55s; }
+
+  /* ============================================================
+     SLIDE 8 — CIERRE
+     Foto a color en parte superior, degradado inferior a navy.
+     ============================================================ */
+  #s8 .bg {
+    background-image: url('assets/pexels-pixabay-237272.jpg');
+    background-size: cover;
+    background-position: center 35%;
+  }
+  /* Gradient ONLY in bottom 40%: top 60% is photo intact */
+  #s8 .gradient {
+    background: linear-gradient(180deg,
+      rgba(11,20,73,0.00) 0%,
+      rgba(11,20,73,0.00) 60%,
+      rgba(11,20,73,0.55) 72%,
+      rgba(11,20,73,0.92) 88%,
+      var(--navy-deep) 100%);
+  }
+  #s8 .frame {
+    align-items: center; justify-content: flex-end;
+    text-align: center;
+    padding: 0 clamp(36px, 8vw, 140px) clamp(40px, 5vh, 64px);
+  }
+  #s8 .quote-block {
+    max-width: 800px;
+    padding-bottom: 8px;
+  }
+  #s8 .quote-mark {
+    font-family: 'Lora', serif;
+    font-size: clamp(70px, 8vw, 110px);
+    color: var(--gold);
+    line-height: 0.4;
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+  #s8 blockquote {
+    font-family: 'Lora', serif; font-style: italic; font-weight: 500;
+    font-size: clamp(22px, 2.9vw, 36px);
+    line-height: 1.32;
+    color: var(--white);
+    max-width: 24ch;
+    margin: 0 auto;
+    text-align: center;
+  }
+  #s8 .attribution {
+    margin-top: 24px;
+    font-size: 11.5px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  #s8 .attribution strong {
+    color: var(--white); display: block;
+    font-family: 'Lora', serif; font-weight: 500; font-style: italic;
+    font-size: 15px; letter-spacing: 0.04em; text-transform: none;
+    margin-top: 8px;
+  }
+
+  #s8 .credits {
+    margin-top: clamp(24px, 4vh, 40px);
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  #s8 .credits .label {
+    font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  #s8 .logo-triad {
+    display: inline-flex; gap: 18px; align-items: stretch;
+    padding: 12px 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--hairline-w);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+  }
+  #s8 .logo-triad .item { display: flex; align-items: center; gap: 12px; }
+  #s8 .logo-triad .label {
+    font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-mute); line-height: 1.4; text-align: left;
+  }
+  #s8 .logo-triad .label strong {
+    display: block; color: var(--white); font-weight: 500;
+    font-family: 'Lora', serif; font-size: 12px; letter-spacing: 0;
+    text-transform: none; margin-top: 2px;
+  }
+  #s8 .logo-triad .logo-img {
+    height: 50px; width: auto; object-fit: contain;
+    background: rgba(255,255,255,0.96);
+    border-radius: 6px; padding: 6px 8px;
+  }
+  /* CSS shield needs more presence */
+  #s8 .logo-triad .item.css .logo-img {
+    height: 70px; padding: 4px 6px;
+    background: rgba(255,255,255,0.98);
+    mix-blend-mode: multiply;
+  }
+  #s8 .logo-triad .item.css {
+    margin-left: 4px;
+  }
+  #s8 .logo-triad .divider {
+    width: 1px; background: var(--hairline);
+    opacity: 0.7;
+  }
+
+  /* ============================================================
+     AUDIO BUTTON — top-right
+     ============================================================ */
+  .audio-fab {
+    position: fixed;
+    top: 22px; right: 22px;
+    z-index: 999;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(11, 20, 73, 0.82);
+    border: 1px solid var(--gold);
+    color: var(--white);
+    font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .audio-fab:hover {
+    transform: scale(1.1);
+    background: rgba(19,33,109,0.92);
+  }
+  .audio-fab.muted {
+    color: rgba(255,255,255,0.85);
+    border-color: rgba(201,162,59,0.85);
+  }
+  .audio-fab.muted #audioIcon::after {
+    content: ""; position: absolute;
+    width: 22px; height: 1.5px;
+    background: rgba(255,255,255,0.85);
+    transform: rotate(-45deg);
+    pointer-events: none;
+  }
+  .audio-fab #audioIcon { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .audio-fab .pulse {
+    position: absolute; inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,162,59,0.5);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  .audio-fab.muted .pulse { display: none; }
+
+  /* Tooltip */
+  .audio-fab .tip {
+    position: absolute;
+    top: 50%; right: calc(100% + 12px);
+    transform: translateY(-50%);
+    white-space: nowrap;
+    padding: 7px 12px;
+    background: rgba(11, 20, 73, 0.95);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .audio-fab:hover .tip { opacity: 1; transform: translateY(-50%) translateX(-2px); }
+
+  /* ============================================================
+     START OVERLAY (autoplay policy)
+     ============================================================ */
+  .start-veil {
+    position: fixed; inset: 0;
+    z-index: 1000;
+    background: radial-gradient(60% 60% at 50% 45%, rgba(19,33,109,0.6) 0%, rgba(14,19,36,0.92) 70%, rgba(14,19,36,0.98) 100%);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: opacity .8s ease;
+  }
+  .start-veil.gone { opacity: 0; pointer-events: none; }
+  .start-veil .inner { text-align: center; max-width: 460px; padding: 40px; }
+  .start-veil .ovl {
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+  }
+  .start-veil h3 {
+    font-family: 'Lora', serif; font-weight: 500; font-size: 30px;
+    color: var(--white); margin: 0 0 10px; line-height: 1.2;
+  }
+  .start-veil p {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.6;
+    margin: 0 0 26px;
+  }
+  .start-veil .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 14px 26px;
+    background: var(--gold); color: var(--carbon);
+    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .start-veil .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(201,162,59,0.3); }
+  .start-veil .btn::after { content: "→"; font-size: 16px; }
+
+  /* ============================================================
+     Reveal polish
+     ============================================================ */
+  .reveal .progress { color: var(--gold); height: 2px; background: rgba(255,255,255,0.06); }
+  .reveal .controls { color: var(--gold); z-index: 50; }
+  .reveal .slide-number {
+    position: fixed !important;
+    bottom: 16px !important;
+    right: 16px !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: 100;
+    background: rgba(11,20,73,0.92);
+    color: var(--white);
+    font-family: 'Lora', serif; font-style: italic;
+    padding: 6px 12px; border-radius: 6px;
+    border: 1px solid var(--hairline);
+    letter-spacing: 0.1em;
+    font-size: 12px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .reveal .slide-number a { color: var(--white) !important; text-decoration: none; }
+
+  /* ============================================================
+     Animations
+     ============================================================ */
+  @keyframes rise   { 0% { opacity: 0; transform: translateY(18px); } 100% { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse  { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+  @keyframes cardIn { 0% { opacity: 0; transform: translateY(22px) scale(0.985); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes stepIn { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: translateY(0); } }
+
+  /* ============================================================
+     Responsive
+     ============================================================ */
+  @media (max-width: 900px) {
+    #s2 .frame { grid-template-columns: 1fr; grid-template-rows: 240px 1fr; }
+    #s4 .frame { grid-template-columns: 1fr; grid-template-rows: 160px 1fr; }
+    .grid-2x2 { grid-template-columns: 1fr; grid-template-rows: repeat(4, auto); }
+    .timeline .nodes { grid-template-columns: 1fr 1fr; }
+    .timeline .rail { display: none; }
+    .col-3 { grid-template-columns: 1fr; }
+    #s1 .hero-card { width: 88%; }
+    .topbar, .bottombar { padding: 12px 20px; font-size: 9px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bg-audio" loop preload="auto">
+  <source src="assets/musica.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- START OVERLAY -->
+<div class="start-veil" id="startVeil">
+  <div class="inner">
+    <div class="ovl">Foro 1 · Comunicación en EVA</div>
+    <h3>Desafíos y expectativas</h3>
+    <p>Una mirada desde Bocas del Toro. Toca para iniciar la presentación con música ambiental.</p>
+    <span class="btn">Iniciar</span>
+  </div>
+</div>
+
+<!-- AUDIO TOGGLE (top-right) -->
+<button class="audio-fab muted" id="audioFab" aria-label="Activar música">
+  <span class="pulse"></span>
+  <span id="audioIcon">♪</span>
+  <span class="tip" id="audioTip">Música OFF</span>
+</button>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============ SLIDE 1 — PORTADA ============ -->
+    <section id="s1" data-transition="fade">
+      <div class="stage">
+        <div class="bg"></div>
+        <div class="grain"></div>
+
+        <div class="hero-card">
+          <span class="overline">Foro 1 · Comunicación en EVA</span>
+          <h1>Desafíos<br/>y <em>expectativas</em></h1>
+          <div class="gold-rule lg"></div>
+          <div class="subtitle">Una mirada desde Bocas del Toro.</div>
+          <span class="role-tag">Maestrante en EVA · UMECIT 2026</span>
+          <div class="byline">
+            por
+            <strong>Eneida B. Robinson V.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2 — QUIÉN SOY ============ -->
+    <section id="s2" data-transition="slide">
+      <div class="stage">
+        <div class="frame">
+          <div class="photo-col">
+            <div class="photo"></div>
+          </div>
+
+          <div class="text-col">
+            <span class="overline">Quién soy</span>
+            <h2>Una vida entre <em>las aulas y el cuidado</em>.</h2>
+            <div class="gold-rule"></div>
+
+            <div class="prose">
+              <p>Soy <strong>Profesora de Salud Pública</strong> en la Facultad de Enfermería de la <strong>Universidad de Panamá</strong>, Centro Regional Universitario de Bocas del Toro, donde imparto las asignaturas de <em>Salud Pública I, II y III</em>, y <em>Sociedad, Medio Ambiente y Desarrollo</em>.</p>
+              <p>Ejerzo, además, como enfermera en el Hospital Dr. Raúl Dávila Mena de la Caja de Seguro Social, en Changuinola — un hospital de referencia para todo el archipiélago bocatoreño.</p>
+              <p>Hoy soy también maestrante en Entornos Virtuales de Aprendizaje en UMECIT, y mi eje pedagógico atraviesa todo lo que enseño: <em>Una Sola Salud</em> — el cuidado entendido como vínculo entre el ambiente, el ser humano y los animales.</p>
+            </div>
+
+            <div class="logos-row">
+              <div class="logo-pair">
+                <div class="item">
+                  <img class="logo-img" src="assets/LOGO-UMECIT-HORIZONTAL-8-1.png" alt="UMECIT"/>
+                  <div class="label">Estudio en<strong>UMECIT</strong></div>
+                </div>
+                <div class="divider"></div>
+                <div class="item">
+                  <img class="logo-img" src="assets/Panama_UniversidaddePanama_UP_65_.jpg" alt="Universidad de Panamá"/>
+                  <div class="label">Ejerzo en<strong>Universidad de Panamá</strong></div>
+                </div>
+                <div class="divider"></div>
+                <div class="item">
+                  <img class="logo-img" src="assets/logo%20css.png" alt="Caja de Seguro Social"/>
+                  <div class="label">Enfermera en<strong>Caja de Seguro Social</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar">
+          <span>Sección 0 — Presentación</span>
+          <span>02</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3 — SECCIÓN I INTRO ============ -->
+    <section id="s3" data-transition="convex">
+      <div class="stage">
+        <div class="bg"></div>
+        <div class="grain"></div>
+
+        <div class="roman">I</div>
+
+        <div class="lateral">
+          <div class="section-num">— Parte uno —</div>
+          <h2>Desafíos al<br/>comunicarme en <em>EVA</em>.</h2>
+          <div class="gold-rule lg"></div>
+          <div class="subhead">Lo más difícil, las dudas y los aprendizajes que dejaron huella.</div>
+        </div>
+
+        <div class="topbar">
+          <span>Sección I</span>
+          <span>03</span>
+        </div>
+        <div class="bottombar">
+          <span>Caribe bocatoreño · 2026</span><span class="dot">·</span><span>Foro 1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 4 — DESAFÍOS ============ -->
+    <section id="s4" data-transition="slide">
+      <div class="stage">
+        <div class="frame">
+          <div class="photo-rail">
+            <div class="label">
+              Aula y territorio
+              <strong>CRU Bocas del Toro</strong>
+            </div>
+          </div>
+
+          <div class="content">
+            <div class="heading-row">
+              <div>
+                <span class="overline">Cuatro tensiones</span>
+                <h2>Lo que pesa al comunicar<br/>en un entorno <em>virtual</em>.</h2>
+              </div>
+              <div class="meta">2 × 2 · Bocas del Toro</div>
+            </div>
+            <div class="gold-rule"></div>
+
+            <div class="grid-2x2">
+              <div class="card has-bg bg-1">
+                <div class="num">01 · CONECTIVIDAD</div>
+                <h3>Brecha digital</h3>
+                <p>En el Caribe bocatoreño, la conectividad intermitente y el dato móvil condicionan <em>quién participa, cuándo y cómo</em>.</p>
+              </div>
+              <div class="card has-bg bg-2">
+                <div class="num">02 · TONO</div>
+                <h3>Pedagogía del cuidado</h3>
+                <p>Trasladar la mirada y el gesto de la salud pública al tono, la consigna y la <em>retroalimentación escrita</em>.</p>
+              </div>
+              <div class="card has-bg bg-3">
+                <div class="num">03 · MARCO</div>
+                <h3>Articular TPACK</h3>
+                <p>Que pedagogía, contenido y tecnología trabajen <em>juntos</em>, no por separado <span class="ref">(Mishra &amp; Koehler, 2006)</span>.</p>
+              </div>
+              <div class="card has-bg bg-4">
+                <div class="num">04 · VOZ</div>
+                <h3>De información a participación</h3>
+                <p>Pasar de la voz única del aula a mediar diálogos sincrónicos, asincrónicos e híbridos <span class="ref">(TEP, Reig 2012)</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar">
+          <span>I · Desafíos</span>
+          <span>04</span>
+        </div>
+        <div class="bottombar">
+          <span>Cuatro desafíos · una práctica situada</span><span class="dot">·</span><span>Eneida B. Robinson V.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 5 — ESTRATEGIAS (rediseño 2x2 + íconos SVG) ============ -->
+    <section id="s5" data-transition="slide">
+      <div class="stage">
+        <div class="grain"></div>
+
+        <div class="frame">
+          <div class="head">
+            <span class="overline">Lo que probé</span>
+            <h2>Estrategias que <em>usé</em>.</h2>
+            <div class="gold-rule"></div>
+            <div class="lede">Pequeñas decisiones de diseño que cambian el clima del aula virtual: claridad, calidez, ritmo y comunidad.</div>
+          </div>
+
+          <div class="moves-grid">
+            <div class="move">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><line x1="12" y1="18" x2="12" y2="18"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="9.5" x2="13" y2="9.5"/><line x1="9" y1="13" x2="14" y2="13"/></svg>
+              </div>
+              <div class="body">
+                <div class="num">— 01 —</div>
+                <h4>Consignas claras</h4>
+                <p>Diseñé tareas con criterios de evaluación visibles desde el inicio para reducir la ambigüedad.</p>
+              </div>
+            </div>
+            <div class="move">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+              </div>
+              <div class="body">
+                <div class="num">— 02 —</div>
+                <h4>Audio breve y cálido</h4>
+                <p>Usé notas de voz para devolver retroalimentación con tono humano, sin perder profundidad.</p>
+              </div>
+            </div>
+            <div class="move">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              </div>
+              <div class="body">
+                <div class="num">— 03 —</div>
+                <h4>Sincrónicos cortos</h4>
+                <p>Encuentros de 15 minutos en momentos clave del módulo para sostener la presencia.</p>
+              </div>
+            </div>
+            <div class="move">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M3 14l4-4a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 0 2.8 0L21 7"/><path d="M7 17l3 3 4-4"/><path d="M14 10l3 3 4-4"/></svg>
+              </div>
+              <div class="body">
+                <div class="num">— 04 —</div>
+                <h4>Apoyo entre pares</h4>
+                <p>Me apoyé en colegas y materiales del módulo <span class="ref">(Prieto Castillo, 2015)</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottombar">
+          <span>Cuatro movimientos · una pedagogía cercana</span><span class="dot">·</span><span>UMECIT · Foro 1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 6 — SECCIÓN II INTRO ============ -->
+    <section id="s6" data-transition="convex">
+      <div class="stage">
+        <div class="bg"></div>
+        <div class="grain"></div>
+
+        <div class="roman">II</div>
+
+        <div class="lateral">
+          <div class="section-num">— Parte dos —</div>
+          <h2>Expectativas para<br/>esta <em>asignatura</em>.</h2>
+          <div class="gold-rule lg"></div>
+          <div class="subhead">Lo que espero llevarme y lo que espero compartir.</div>
+        </div>
+
+        <div class="topbar">
+          <span>Sección II</span>
+          <span>06</span>
+        </div>
+        <div class="bottombar">
+          <span>Maestría en Entornos Virtuales de Aprendizaje</span><span class="dot">·</span><span>Foro 1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 7 — TRES EXPECTATIVAS (rediseño) ============ -->
+    <section id="s7" data-transition="slide">
+      <div class="stage">
+        <div class="frame">
+          <div class="head">
+            <span class="overline">Tres expectativas</span>
+            <h2>Lo que espero <em>llevarme</em><br/>de esta asignatura.</h2>
+            <div class="gold-rule"></div>
+            <div class="lede">Tres apuestas concretas, no ideales abstractos: cosas que pueda usar la próxima semana en mis cursos.</div>
+          </div>
+
+          <div class="col-3">
+            <div class="col">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M2 5.5a1 1 0 0 1 1-1h7.5a2.5 2.5 0 0 1 2.5 2.5V21a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 5.5a1 1 0 0 0-1-1h-7.5a2.5 2.5 0 0 0-2.5 2.5V21a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg>
+              </div>
+              <div class="big-num">01<span class="gold-dot"></span></div>
+              <div class="kicker">Repertorio</div>
+              <h3>Repertorio comunicativo</h3>
+              <p>Estrategias aplicables la próxima semana, no en un futuro abstracto. Salir con un puñado de movimientos prácticos.</p>
+            </div>
+            <div class="col">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.5 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.5l-2.5 2.5-2.6-.5-.5-2.6z"/></svg>
+              </div>
+              <div class="big-num">02<span class="gold-dot"></span></div>
+              <div class="kicker">Criterio</div>
+              <h3>Herramientas con criterio</h3>
+              <p>Cada recurso al servicio de una intención pedagógica. Menos plataformas y más decisiones bien pensadas.</p>
+            </div>
+            <div class="col">
+              <div class="icon">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5"/><path d="M14 17.5c.5-2 2-3 3.5-3s3 1 3.5 3"/></svg>
+              </div>
+              <div class="big-num">03<span class="gold-dot"></span></div>
+              <div class="kicker">Comunidad</div>
+              <h3>Aprender con colegas</h3>
+              <p>La diversidad del foro como aula extendida: voces de distintos territorios y disciplinas tejiendo una conversación.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottombar">
+          <span>Tres apuestas · una asignatura</span><span class="dot">·</span><span>Eneida B. Robinson V.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 8 — CIERRE Y CRÉDITOS ============ -->
+    <section id="s8" data-transition="fade">
+      <div class="stage">
+        <div class="bg"></div>
+        <div class="gradient"></div>
+        <div class="grain"></div>
+
+        <div class="topbar">
+          <span>Cierre</span>
+          <span>08</span>
+        </div>
+
+        <div class="frame">
+          <div class="quote-block">
+            <div class="quote-mark">“</div>
+            <blockquote>
+              La comunicación virtual, bien diseñada, no es una versión empobrecida de la presencial: es <em>otra forma de estar cerca</em>.
+            </blockquote>
+            <div class="attribution">
+              <div class="gold-rule lg" style="margin: 22px auto 14px"></div>
+              — autora
+              <strong>Eneida B. Robinson V.</strong>
+            </div>
+
+            <div class="credits">
+              <div class="label">Foro 1 · Maestría en EVA · 2026</div>
+              <div class="logo-triad">
+                <div class="item">
+                  <img class="logo-img" src="assets/LOGO-UMECIT-HORIZONTAL-8-1.png" alt="UMECIT"/>
+                  <div class="label">Estudio en<strong>UMECIT</strong></div>
+                </div>
+                <div class="divider"></div>
+                <div class="item">
+                  <img class="logo-img" src="assets/Panama_UniversidaddePanama_UP_65_.jpg" alt="Universidad de Panamá"/>
+                  <div class="label">Ejerzo en<strong>Universidad de Panamá</strong></div>
+                </div>
+                <div class="divider"></div>
+                <div class="item css">
+                  <img class="logo-img" src="assets/logo%20css.png" alt="Caja de Seguro Social"/>
+                  <div class="label">Enfermera en<strong>Caja de Seguro Social</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottombar">
+          <span>Gracias</span><span class="dot">·</span><span>Bocas del Toro · Panamá</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    width: '100%',
+    height: '100%',
+    margin: 0,
+    minScale: 1,
+    maxScale: 1,
+    touch: true,
+    keyboard: true,
+    overview: false,
+    embedded: false,
+    display: 'block'
+  });
+
+  const audio    = document.getElementById('bg-audio');
+  const fab      = document.getElementById('audioFab');
+  const fabIcon  = document.getElementById('audioIcon');
+  const fabTip   = document.getElementById('audioTip');
+  const veil     = document.getElementById('startVeil');
+  audio.volume = 0.30;
+
+  function setMutedUI(muted) {
+    if (muted) {
+      fab.classList.add('muted');
+      fab.setAttribute('aria-label', 'Activar música');
+      fabTip.textContent = 'Música OFF';
+    } else {
+      fab.classList.remove('muted');
+      fab.setAttribute('aria-label', 'Silenciar música');
+      fabTip.textContent = 'Música ON';
+    }
+    fabIcon.textContent = '♪';
+  }
+  setMutedUI(true);
+
+  function startAudio() {
+    audio.muted = false;
+    const p = audio.play();
+    if (p && p.then) {
+      p.then(() => setMutedUI(false))
+       .catch(() => setMutedUI(true));
+    } else {
+      setMutedUI(false);
+    }
+  }
+
+  veil.addEventListener('click', () => {
+    veil.classList.add('gone');
+    setTimeout(() => veil.remove(), 800);
+    startAudio();
+  });
+
+  fab.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (audio.paused || audio.muted) {
+      startAudio();
+    } else {
+      audio.muted = true;
+      audio.pause();
+      setMutedUI(true);
+    }
+  });
+
+  ['keydown', 'touchstart'].forEach(ev => {
+    window.addEventListener(ev, () => {
+      const v = document.getElementById('startVeil');
+      if (v && !v.classList.contains('gone')) {
+        v.classList.add('gone');
+        setTimeout(() => v.remove(), 800);
+        startAudio();
+      }
+    }, { once: true });
+  });
+</script>
+</body>
+</html>

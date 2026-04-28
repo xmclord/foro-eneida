@@ -1,0 +1,16 @@
+{
+  "name": "foro-eneida",
+  "version": "1.0.0",
+  "description": "Presentación HTML interactiva para el Foro 1 de la Maestría en Entornos Virtuales de Aprendizaje (UMECIT). Diseñada para ser embebida como `<iframe>` o abierta a pantalla completa.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.59.1"
+  }
+}
